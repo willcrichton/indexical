@@ -175,7 +175,7 @@ where
         }
     }
 
-    /// # Panic
+    /// # Panics
     /// Panics if `self` and `source` have different lengths.
     fn clone_from(&mut self, source: &Self) {
         // PANIC: ensured by caller.

@@ -106,7 +106,7 @@ impl<T: IndexedValue> IndexedDomain<T> {
     /// Similar to [`IndexedDomain::index`], except it adds `value`
     /// to the domain if it does not exist yet.
     ///
-    /// # Panic
+    /// # Panics
     /// Panics if this requires an insertion and the domain size exceeds `isize::MAX` bytes.
     pub fn ensure(&mut self, value: &T) -> T::Index {
         if self.contains_value(value) {
@@ -134,7 +134,7 @@ impl<T: IndexedValue> IndexedDomain<T> {
 
     /// Returns an iterator over all pairs of indices and elements of the domain.
     ///
-    /// # Panic
+    /// # Panics
     /// The iterator panics if the size of the domain is greater than `usize::MAX`.
     #[must_use]
     pub fn iter_enumerated(

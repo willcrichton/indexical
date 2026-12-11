@@ -30,3 +30,102 @@ If `self.len() < bits_of::<I>`.
 # Panics
 If `self.len() < bits_of::<I>`.
 """
+
+"bitvec::vec::BitVec::<T, O>::repeat" = """
+# Panics
+
+- max_bits: `len` must not exceed `BitSlice::<T, O>::MAX_BITS`.
+"""
+
+"wyz::comu::Address::<M, T>::offset" = """
+# Panics
+
+- nonnull: the offset pointer must be non-null.
+"""
+
+"wyz::comu::Address::<M, T>::add" = """
+# Panics
+
+- nonnull: the offset pointer must be non-null.
+"""
+
+"wyz::comu::Address::<M, T>::sub" = """
+# Panics
+
+- nonnull: the offset pointer must be non-null.
+"""
+
+"wyz::comu::Address::<M, T>::wrapping_offset" = """
+# Panics
+
+- nonnull: the wrapped pointer must be non-null.
+"""
+
+"wyz::comu::Address::<M, T>::wrapping_add" = """
+# Panics
+
+- nonnull: the wrapped pointer must be non-null.
+"""
+
+"wyz::comu::Address::<M, T>::wrapping_sub" = """
+# Panics
+
+- nonnull: the wrapped pointer must be non-null.
+"""
+
+"bitvec::ptr::single::BitPtr::<M, T, O>::wrapping_offset" = """
+# Panics
+
+- nonnull: the wrapped element address must be non-null.
+"""
+
+"bitvec::ptr::single::BitPtr::<M, T, O>::wrapping_add" = """
+# Panics
+
+- nonnull: the wrapped element address must be non-null.
+"""
+
+"bitvec::ptr::single::BitPtr::<M, T, O>::wrapping_sub" = """
+# Panics
+
+- nonnull: the wrapped element address must be non-null.
+"""
+
+[overrides.crates."bitvec"."1.0.1"]
+"src/ptr/single.rs:547:547" = "// PANIC: not null"
+"src/slice/specialization/lsb0.rs:51:51" = """
+PANIC:
+- word_len: `l` was split at exactly `WORD_BITS == bits_of::<usize>()` under the loop guard `this.len() >= WORD_BITS`.
+PANIC:
+- word_len: `r` was split at exactly `WORD_BITS == bits_of::<usize>()` under the loop guard `that.len() >= WORD_BITS`.
+"""
+"src/slice/specialization/lsb0.rs:52:52" = """
+PANIC:
+- word_len: the loop guard requires `this.len() >= WORD_BITS` and `that.len() >= WORD_BITS`, and both `l` and `r` are split at exactly `WORD_BITS == bits_of::<usize>()`.
+"""
+"src/slice/specialization/msb0.rs:51:51" = """
+PANIC:
+- word_len: `l` was split at exactly `WORD_BITS == bits_of::<usize>()` under the loop guard `this.len() >= WORD_BITS`.
+PANIC:
+- word_len: `r` was split at exactly `WORD_BITS == bits_of::<usize>()` under the loop guard `that.len() >= WORD_BITS`.
+"""
+"src/slice/specialization/msb0.rs:52:52" = """
+PANIC:
+- word_len: the loop guard requires `this.len() >= WORD_BITS` and `that.len() >= WORD_BITS`, and both `l` and `r` are split at exactly `WORD_BITS == bits_of::<usize>()`.
+"""
+"src/vec.rs:91:91" = """
+PANIC:
+- capacity: `out` was just created by `with_capacity(len)`, so `len <= out.capacity()`.
+"""
+"src/vec.rs:124:126" = """
+PANIC:
+- isize_max: the element count comes from an existing `BitSlice`, whose elements already occupy at most `isize::MAX` bytes.
+"""
+"src/slice.rs:1067:1071" = """
+PANIC:
+- overflow: the summed popcounts are bounded by `self.len() <= BitSlice::MAX_BITS < usize::MAX`.
+"""
+"src/ptr/range.rs:186:186" = """
+PANIC:
+- nonnull: `take_front` is only called on a non-empty range, so `start + 1 <= end`, which is at most one past a live allocation and hence non-null.
+"""

@@ -10,6 +10,8 @@ use crate::{
 pub use ::bitvec::{self, vec::BitVec};
 
 impl BitSet for BitVec {
+    /// # Panics
+    /// Must have `size < BitSpan::<Const, usize, Lsb0>::REGION_MAX_BITS`.
     fn empty(size: usize) -> Self {
         bitvec::bitvec![usize, Lsb0; 0; size]
     }

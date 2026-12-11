@@ -166,6 +166,7 @@ pub trait IndexicalIteratorExt<'a, T: IndexedValue + 'a, P: PointerFamily<'a>, M
     where
         B: FromIndexicalIterator<'a, T, P, M, Self::Item>,
     {
+        // PANIC: by assumption.
         FromIndexicalIterator::from_indexical_iter(self, domain)
     }
 }

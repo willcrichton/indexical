@@ -302,7 +302,7 @@ where
 
     /// Inserts the key/value pair into `self`.
     ///
-    /// # Panic
+    /// # Panics
     /// Panics if `idx` is out of bounds for the domain.
     pub fn insert<M>(&mut self, idx: impl ToIndex<K, M>, value: V) {
         let idx = idx.to_index(&self.0.domain);
