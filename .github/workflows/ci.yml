@@ -1,10 +1,6 @@
 name: CI
 
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+on: [push]
 
 env:  
   NIGHTLY: nightly-2026-05-01
@@ -30,5 +26,3 @@ jobs:
       run: cargo +${{ env.NIGHTLY }} test --features simd --features rustc --lib
     - name: Check sniff-test
       uses: cognitive-engineering-lab/sniff-test@main
-
-    
