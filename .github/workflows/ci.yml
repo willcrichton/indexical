@@ -10,8 +10,8 @@ env:
   NIGHTLY: nightly-2026-05-01
 
 jobs:
-  tests:
-    name: Tests
+  ci:
+    name: CI
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v3
@@ -20,25 +20,15 @@ jobs:
       with:
         toolchain: ${{ env.NIGHTLY }}
         components: rust-src, rustc-dev, llvm-tools-preview
+    - name: Check formatting
+      run: cargo fmt --check
+    - name: Check lints
+      run: cargo clippy --all -- -D warnings
     - name: Stable tests
       run: cargo test
     - name: Nightly tests
       run: cargo +${{ env.NIGHTLY }} test --features simd --features rustc --lib
-
-  formatting:
-    name: Formatting
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v3
-    - name: Check formatting
-      run: cargo fmt --check
-
-  lints:
-    name: Lints
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v3
-    - name: Check lints
-      run: cargo clippy --all -- -D warnings
+    - name: Check sniff-test
+      uses: cognitive-engineering-lab/sniff-test@main
 
     
