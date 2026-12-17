@@ -16,6 +16,7 @@ jobs:
       with:
         toolchain: ${{ env.NIGHTLY }}
         components: rust-src, rustc-dev, llvm-tools-preview
+        override: false
     - name: Check formatting
       run: cargo fmt --check
     - name: Check lints
