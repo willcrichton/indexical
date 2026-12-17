@@ -118,7 +118,6 @@ impl<T: IndexedValue> IndexedDomain<T> {
     }
 
     /// Returns an iterator over all elements of the domain.
-    #[must_use]
     pub fn iter(&self) -> impl DoubleEndedIterator<Item = &T> + ExactSizeIterator<Item = &T> {
         self.domain.iter()
     }
@@ -136,7 +135,6 @@ impl<T: IndexedValue> IndexedDomain<T> {
     ///
     /// # Panics
     /// The iterator panics if the size of the domain is greater than `usize::MAX`.
-    #[must_use]
     pub fn iter_enumerated(
         &self,
     ) -> impl DoubleEndedIterator<Item = (T::Index, &T)> + ExactSizeIterator<Item = (T::Index, &T)>
