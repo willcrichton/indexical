@@ -2,6 +2,7 @@ use crate::{bitset::BitSet, define_index_type};
 
 define_index_type! {
   pub struct StrIdx for String = u32;
+  MAX_INDEX = u32::MAX as usize;
 }
 
 pub type TestIndexSet<T> = crate::bitset::bitvec::RcIndexSet<T>;
