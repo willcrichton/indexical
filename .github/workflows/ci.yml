@@ -10,9 +10,9 @@ jobs:
     name: CI
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
     - name: Install nightly
-      uses: actions-rs/toolchain@v1
+      uses: actions-rust-lang/setup-rust-toolchain@v2
       with:
         toolchain: ${{ env.NIGHTLY }}
         components: rust-src, rustc-dev, llvm-tools-preview
@@ -25,4 +25,4 @@ jobs:
     - name: Nightly tests
       run: cargo +${{ env.NIGHTLY }} test --features simd --features rustc --lib
     - name: Check sniff-test
-      uses: cognitive-engineering-lab/sniff-test@main
+      uses: cognitive-engineering-lab/sniff-test@gh-action
